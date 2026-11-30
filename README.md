@@ -45,7 +45,6 @@ Comptez **environ 45 minutes** la première fois, dont 20 à 30 minutes de tél�
 | **Carte graphique** | Une carte NVIDIA avec **8 Go de mémoire vidéo** ou plus (la démo tourne sur une RTX 3080 10 Go) | Le modèle d'IA tourne sur la carte graphique. Sans elle, il fonctionne, mais une réponse prend plusieurs minutes |
 | **Espace disque** | 15 Go libres | Le modèle pèse 5 Go, les programmes environ 3 Go |
 | **Internet** | Seulement pendant l'installation | Ensuite, **tout fonctionne hors ligne** : aucune donnée ne quitte l'ordinateur |
-| **Accès au projet** | Un compte GitHub qui a accès au dépôt `EpitechPGE3-2026/G-AIA-500-LIL-5-1-sensai-4` | Le dépôt est privé |
 
 ### Les mots à connaître
 
@@ -133,12 +132,11 @@ Ces commandes créent un dossier `sensai` dans votre dossier personnel (`C:\User
 
 ```powershell
 cd ~
-git clone https://github.com/EpitechPGE3-2026/G-AIA-500-LIL-5-1-sensai-4.git sensai
+git clone https://github.com/Gabin-Wilson/sensai.git sensai
 cd sensai
 git checkout v1.0.3
 ```
 
-- À la première commande `git clone`, **une fenêtre de connexion GitHub s'ouvre** : connectez-vous avec le compte qui a accès au dépôt.
 - `git checkout v1.0.3` choisit la version livrée. Le message `You are in 'detached HEAD' state` est **normal** : ce n'est pas une erreur.
 
 **Ce que vous devez voir** : la ligne de PowerShell finit maintenant par `\sensai>`.
@@ -259,14 +257,13 @@ Puis préparez le serveur de date : `uvx mcp-server-time --help` (un texte d'aid
 
 ```bash
 cd ~
-git clone https://github.com/EpitechPGE3-2026/G-AIA-500-LIL-5-1-sensai-4.git sensai
+git clone https://github.com/Gabin-Wilson/sensai.git sensai
 cd sensai
 git checkout v1.0.3
 make install
 make seed
 ```
 
-- `git clone` demande votre identifiant GitHub et un *token* (le mot de passe ne suffit plus), ou utilisez l'adresse SSH `git@github.com:EpitechPGE3-2026/G-AIA-500-LIL-5-1-sensai-4.git` si vous avez une clé SSH.
 - `make install` crée `.venv` et installe les bibliothèques (une à trois minutes) ; `make seed` crée la base de démonstration (`Base générée : data/business.db …`).
 - **Sans `make`** : `python3 -m venv .venv`, puis `.venv/bin/python -m pip install -r requirements-dev.txt`, puis `.venv/bin/python -m sensai seed`.
 - **Arch, Python trop récent** pour une bibliothèque : `uv python install 3.12`, puis `rm -rf .venv && make install PYTHON="$(uv python find 3.12)"`.
@@ -380,7 +377,7 @@ L'écran montre le chat, la timeline des outils, le SQL et ses résultats, le ba
 
 L'interface est servie depuis `web/dist`, committé : pas besoin de Node pour la lancer. Après une modification de `web/src`, `make web-build` la reconstruit, puis on committe `web/dist` (un test de la CI signale un `web/dist` plus ancien que les sources). Développement du front avec rechargement à chaud : voir [`web/README.md`](web/README.md).
 
-**Mode démo (acte 3).** Un modèle qui se trompe à la demande n'existe pas : avec `[demo] alter_answer = true`, un chiffre de la réponse à la question qui contient `alter_trigger` (« Brasserie Lemaire ») est augmenté de 15 % **avant** le juge, qui n'est pas prévenu. La CLI et le serveur affichent « Mode démo actif » au démarrage : le dire au jury. Désactivé par défaut.
+**Mode démo (acte 3).** Un modèle qui se trompe à la demande n'existe pas : avec `[demo] alter_answer = true`, un chiffre de la réponse à la question qui contient `alter_trigger` (« Brasserie Lemaire ») est augmenté de 15 % **avant** le juge, qui n'est pas prévenu. La CLI et le serveur affichent « Mode démo actif » au démarrage. Désactivé par défaut.
 
 ### Prompts versionnés
 
@@ -425,7 +422,7 @@ make format         # corrige ce qui peut l'être
 make ci             # la CI en local : lint + tests sur Python 3.10 et 3.12, environnements neufs (il faut uv)
 ```
 
-`make ci` remplace la CI GitHub tant que le budget Actions de l'organisation est épuisé (décision D-08) : environ 2 minutes, et un résumé à coller dans la PR à la fin. `CI_PYTHONS=3.12 make ci` ne teste qu'une version, pour aller plus vite entre deux essais.
+`make ci` rejoue la CI en local en 2 minutes environ. `CI_PYTHONS=3.12 make ci` ne teste qu'une version, pour aller plus vite entre deux essais.
 
 ## Exemples de questions
 
@@ -616,5 +613,5 @@ EX = exactitude d'exécution : le résultat du SQL de l'agent est comparé à ce
 
 - Une branche par tâche du planning : `feat/<ID>-<slug>` (ex. `feat/CORE-02-ollama-client`), `fix/…`, `docs/…`
 - Commits : `[Initiales][chemin] type: ID, résumé` (ex. `[G.WI][src/sensai/core] feat: CORE-06, tool-calling loop`)
-- PR vers `main`, une relecture obligatoire, CI verte. Tant que la CI GitHub ne démarre pas (budget Actions épuisé) : lancer `make ci` sur le dernier commit et coller son résumé dans la PR ; le relecteur vérifie que le commit cité est bien le dernier
+- PR vers `main`, une relecture obligatoire, CI verte.
 - Commentaires du code en anglais, textes affichés en français
